@@ -30,7 +30,7 @@ npx skills add nickkjj/career-skill-kit -g --skill carreira-curriculo
 
 ## Como usar: sua mentoria de carreira
 
-O kit foi pensado para funcionar como uma mentoria contínua, não apenas como um conjunto de ferramentas para escrever currículos. Depois de instalar as skills, você pode conversar naturalmente com o agente, sem decorar os nomes de cada habilidade.
+O kit foi pensado para funcionar como uma mentoria contínua. Depois de instalar as skills, você pode conversar naturalmente com o agente, sem decorar os nomes de cada habilidade.
 
 ### 1. Comece enviando seu currículo
 
