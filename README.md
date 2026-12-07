@@ -1,22 +1,24 @@
-# Career Skill Kit — v1.2 compartilhável
+# Career Skill Kit — v1.3 compartilhável
 
 15 skills genéricas em português para Claude Code, Google Antigravity e Codex. Nenhum perfil profissional real, currículo, histórico pessoal ou candidatura acompanha este kit.
 
-## Instalação global — sem clonar
+## Instalação global — sem Git, login ou clonagem
 
-Instale ou atualize o [GitHub CLI](https://cli.github.com/), aceite o convite de acesso ao repositório privado e autentique com `gh auth login`. A função `gh skill` está em preview: confira `gh skill install --help`.
-
-Escolha o agente (ou execute os três comandos):
+Com o repositório público, basta Python 3.9+ e conexão à internet. Baixe [install.py](https://raw.githubusercontent.com/nickkjj/career-skill-kit/main/install.py) e execute:
 
 ```sh
-gh skill install nickkjj/career-skill-kit --all --agent claude-code --scope user
-gh skill install nickkjj/career-skill-kit --all --agent antigravity --scope user
-gh skill install nickkjj/career-skill-kit --all --agent codex --scope user
+python install.py all
 ```
 
-Se sua versão do CLI não reconhecer o destino Antigravity, use a instalação por ZIP descrita abaixo. Para instalar uma skill só, substitua `--all` pelo nome, por exemplo `carreira-curriculo`. Não use `--allow-hidden-dirs`: a fonte canônica é skills/.
+Para instalar apenas em um agente:
 
-Abra uma nova sessão em qualquer pasta e invoque a skill.
+```sh
+python install.py claude
+python install.py antigravity
+python install.py codex
+```
+
+No Linux/macOS, use python3 se necessário. O instalador baixa as 15 skills diretamente, sem clonar o repositório e sem GitHub CLI. Abra uma nova sessão em qualquer pasta.
 
 | Agente | Exemplo | Diretório pessoal padrão |
 |---|---|---|
@@ -24,11 +26,9 @@ Abra uma nova sessão em qualquer pasta e invoque a skill.
 | Codex | $carreira-curriculo | ~/.agents/skills |
 | Antigravity | Execute carreira-curriculo | ~/.gemini/config/skills |
 
-### Alternativa sem Git ou GitHub CLI
+### Alternativa: ZIP
 
-Baixe [o ZIP](https://github.com/nickkjj/career-skill-kit/archive/refs/heads/main.zip) estando conectado e extraia. Execute `python install.py all` (ou os atalhos Windows/Linux/macOS). O padrão agora é instalação global no perfil do usuário, sem clonar nem manter o ZIP. Os arquivos de skills incluem suas próprias regras comuns.
-
-`python install.py claude`, `python install.py codex` ou `python install.py antigravity` instala somente no agente escolhido. Use `--dry-run` para conferir destinos e `--update` para substituir apenas SKILL.md divergentes. Nenhum arquivo de configuração global é alterado.
+Baixe [o ZIP do repositório](https://github.com/nickkjj/career-skill-kit/archive/refs/heads/main.zip), extraia e execute instalar-windows.bat ou sh instalar-linux-macos.sh. O instalador usa os arquivos locais quando estão disponíveis.
 
 ## Catálogo
 
@@ -50,7 +50,7 @@ Baixe [o ZIP](https://github.com/nickkjj/career-skill-kit/archive/refs/heads/mai
 
 ## Atualização e instalação opcional
 
-A pasta skills/ é a fonte canônica. Com Python 3.9+, execute:
+A pasta skills/ é a fonte canônica. Para atualizar, baixe o instalador mais recente e execute com --update. Com Python 3.9+, execute:
 
 ```sh
 python install.py all
@@ -58,7 +58,7 @@ python install.py claude --update
 python install.py codex --dry-run
 ```
 
-No Windows, instalar-windows.bat; no Linux/macOS, sh instalar-linux-macos.sh. O instalador não acessa a rede; o padrão é escopo global. Use --scope project para sincronizar as cópias no workspace. O padrão preserva arquivos divergentes; --update substitui somente as cópias de SKILL.md.
+No Windows, instalar-windows.bat; no Linux/macOS, sh instalar-linux-macos.sh. O padrão é escopo global; quando as 15 skills não estão disponíveis localmente, o instalador baixa somente os arquivos Markdown necessários do GitHub público. Use --scope project para sincronizar as cópias no workspace. O padrão preserva arquivos divergentes; --update substitui somente as cópias de SKILL.md.
 
 ## Uso sem instalar
 

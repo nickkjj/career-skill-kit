@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+- Instalação direta por HTTPS, sem autenticação, Git ou GitHub CLI quando o repositório estiver público.
+- Instalador único com suporte a arquivos locais e validação dos metadados.
+
 ## 1.2.0
 - Instalação global por GitHub CLI ou ZIP, sem clonar.
 - Regras comuns incorporadas em cada skill; independente de workspace.
