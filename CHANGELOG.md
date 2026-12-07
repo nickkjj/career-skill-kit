@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+- Instalação e gerenciamento com o Skills CLI da Vercel.
+- Fonte única em skills/; removidos instaladores próprios e cópias por agente.
+- Validação de nome e descrição das 15 skills.
+
 ## 1.3.0
 - Instalação direta por HTTPS, sem autenticação, Git ou GitHub CLI quando o repositório estiver público.
 - Instalador único com suporte a arquivos locais e validação dos metadados.

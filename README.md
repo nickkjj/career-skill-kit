@@ -1,34 +1,44 @@
-# Career Skill Kit — v1.3 compartilhável
+# Career Skill Kit — v1.4 compartilhável
 
 15 skills genéricas em português para Claude Code, Google Antigravity e Codex. Nenhum perfil profissional real, currículo, histórico pessoal ou candidatura acompanha este kit.
 
-## Instalação global — sem Git, login ou clonagem
+## Instalação
 
-Com o repositório público, basta Python 3.9+ e conexão à internet. Baixe [install.py](https://raw.githubusercontent.com/nickkjj/career-skill-kit/main/install.py) e execute:
+Utilize o [Skills CLI](https://github.com/vercel-labs/skills), da Vercel. Requisitos: Node.js 22.20+ (com npx), Git disponível no sistema e conexão à internet. Com o repositório público, não é necessário login, download manual ou clonagem manual.
 
-```sh
-python install.py all
+```bash
+npx skills add nickkjj/career-skill-kit -g
 ```
 
-Para instalar apenas em um agente:
+Selecione as skills e os agentes no menu interativo. A opção `-g` disponibiliza as skills em todos os projetos.
 
-```sh
-python install.py claude
-python install.py antigravity
-python install.py codex
+### Instalar as 15 skills em Claude Code, Antigravity e Codex
+
+```bash
+npx skills add nickkjj/career-skill-kit -g --skill "*" -a claude-code -a antigravity -a codex
 ```
 
-No Linux/macOS, use python3 se necessário. O instalador baixa as 15 skills diretamente, sem clonar o repositório e sem GitHub CLI. Abra uma nova sessão em qualquer pasta.
+### Instalar em um único agente
 
-| Agente | Exemplo | Diretório pessoal padrão |
-|---|---|---|
-| Claude Code | /carreira-curriculo | ~/.claude/skills |
-| Codex | $carreira-curriculo | ~/.agents/skills |
-| Antigravity | Execute carreira-curriculo | ~/.gemini/config/skills |
+```bash
+npx skills add nickkjj/career-skill-kit -g --skill "*" -a claude-code
+npx skills add nickkjj/career-skill-kit -g --skill "*" -a antigravity
+npx skills add nickkjj/career-skill-kit -g --skill "*" -a codex
+```
 
-### Alternativa: ZIP
+### Instalar uma única skill
 
-Baixe [o ZIP do repositório](https://github.com/nickkjj/career-skill-kit/archive/refs/heads/main.zip), extraia e execute instalar-windows.bat ou sh instalar-linux-macos.sh. O instalador usa os arquivos locais quando estão disponíveis.
+```bash
+npx skills add nickkjj/career-skill-kit -g --skill carreira-curriculo
+```
+
+Após a instalação, abra uma nova sessão do agente. Exemplos de invocação:
+
+| Agente | Exemplo |
+|---|---|
+| Claude Code | /carreira-curriculo |
+| Codex | $carreira-curriculo |
+| Antigravity | Execute a skill carreira-curriculo |
 
 ## Catálogo
 
@@ -48,17 +58,28 @@ Baixe [o ZIP do repositório](https://github.com/nickkjj/career-skill-kit/archiv
 - carreira-internacional — oportunidades e contratos
 - carreira-startup — avaliação de startups
 
-## Atualização e instalação opcional
+## Gerenciar as skills
 
-A pasta skills/ é a fonte canônica. Para atualizar, baixe o instalador mais recente e execute com --update. Com Python 3.9+, execute:
+```bash
+# Listar as skills disponíveis no repositório
+npx skills add nickkjj/career-skill-kit --list
 
-```sh
-python install.py all
-python install.py claude --update
-python install.py codex --dry-run
+# Listar skills globais instaladas
+npx skills list -g
+
+# Verificar atualizações
+npx skills check
+
+# Atualizar apenas as skills deste kit
+npx skills update -g --source nickkjj/career-skill-kit
+
+# Remover as skills deste kit
+npx skills remove -g nickkjj/career-skill-kit
 ```
 
-No Windows, instalar-windows.bat; no Linux/macOS, sh instalar-linux-macos.sh. O padrão é escopo global; quando as 15 skills não estão disponíveis localmente, o instalador baixa somente os arquivos Markdown necessários do GitHub público. Use --scope project para sincronizar as cópias no workspace. O padrão preserva arquivos divergentes; --update substitui somente as cópias de SKILL.md.
+## Estrutura
+
+A fonte única é `skills/<nome>/SKILL.md`, seguindo a [especificação Agent Skills](https://agentskills.io/). O CLI cria as instalações nos diretórios dos agentes selecionados. Não é necessário manter cópias específicas por plataforma ou instaladores próprios.
 
 ## Uso sem instalar
 
