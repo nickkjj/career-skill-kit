@@ -1,25 +1,34 @@
-# Career Skill Kit — v1.1 compartilhável
+# Career Skill Kit — v1.2 compartilhável
 
 15 skills genéricas em português para Claude Code, Google Antigravity e Codex. Nenhum perfil profissional real, currículo, histórico pessoal ou candidatura acompanha este kit.
 
-## Instalação rápida
+## Instalação global — sem clonar
 
-Clone o repositório (é necessário acesso se privado):
+Instale ou atualize o [GitHub CLI](https://cli.github.com/), aceite o convite de acesso ao repositório privado e autentique com `gh auth login`. A função `gh skill` está em preview: confira `gh skill install --help`.
+
+Escolha o agente (ou execute os três comandos):
 
 ```sh
-git clone https://github.com/nickkjj/career-skill-kit.git
-cd career-skill-kit
+gh skill install nickkjj/career-skill-kit --all --agent claude-code --scope user
+gh skill install nickkjj/career-skill-kit --all --agent antigravity --scope user
+gh skill install nickkjj/career-skill-kit --all --agent codex --scope user
 ```
 
-Abra esta pasta no agente e inicie uma sessão nova. As skills já estão nas pastas de projeto: Claude Code em .claude/skills e Codex/Antigravity em .agents/skills.
+Se sua versão do CLI não reconhecer o destino Antigravity, use a instalação por ZIP descrita abaixo. Para instalar uma skill só, substitua `--all` pelo nome, por exemplo `carreira-curriculo`. Não use `--allow-hidden-dirs`: a fonte canônica é skills/.
 
-| Agente | Exemplo |
-|---|---|
-| Claude Code | /carreira-curriculo |
-| Codex | $carreira-curriculo |
-| Antigravity | Execute a skill carreira-curriculo |
+Abra uma nova sessão em qualquer pasta e invoque a skill.
 
-Se a interface não reconhecer a invocação, peça ao agente para ler AGENTS.md e skills/carreira-curriculo/SKILL.md. Qualquer IA que aceite arquivos Markdown pode executar as instruções manualmente.
+| Agente | Exemplo | Diretório pessoal padrão |
+|---|---|---|
+| Claude Code | /carreira-curriculo | ~/.claude/skills |
+| Codex | $carreira-curriculo | ~/.agents/skills |
+| Antigravity | Execute carreira-curriculo | ~/.gemini/config/skills |
+
+### Alternativa sem Git ou GitHub CLI
+
+Baixe [o ZIP](https://github.com/nickkjj/career-skill-kit/archive/refs/heads/main.zip) estando conectado e extraia. Execute `python install.py all` (ou os atalhos Windows/Linux/macOS). O padrão agora é instalação global no perfil do usuário, sem clonar nem manter o ZIP. Os arquivos de skills incluem suas próprias regras comuns.
+
+`python install.py claude`, `python install.py codex` ou `python install.py antigravity` instala somente no agente escolhido. Use `--dry-run` para conferir destinos e `--update` para substituir apenas SKILL.md divergentes. Nenhum arquivo de configuração global é alterado.
 
 ## Catálogo
 
@@ -49,11 +58,11 @@ python install.py claude --update
 python install.py codex --dry-run
 ```
 
-No Windows, instalar-windows.bat; no Linux/macOS, sh instalar-linux-macos.sh. O instalador não acessa a rede e não instala globalmente. Antigravity e Codex compartilham o destino. O padrão preserva arquivos divergentes; --update substitui somente as cópias de SKILL.md.
+No Windows, instalar-windows.bat; no Linux/macOS, sh instalar-linux-macos.sh. O instalador não acessa a rede; o padrão é escopo global. Use --scope project para sincronizar as cópias no workspace. O padrão preserva arquivos divergentes; --update substitui somente as cópias de SKILL.md.
 
 ## Uso sem instalar
 
-Anexe AGENTS.md e o SKILL.md desejado à conversa. Para Claude Web, compacte individualmente a pasta da skill (incluindo SKILL.md) e importe pela interface de habilidades, quando disponível.
+Anexe o SKILL.md desejado à conversa. Para Claude Web, compacte individualmente a pasta da skill (incluindo SKILL.md) e importe pela interface de habilidades, quando disponível.
 
 ## Privacidade
 
