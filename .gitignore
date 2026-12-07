@@ -1,0 +1,7 @@
+private/
+state/
+outputs/
+.env
+.env.*
+__pycache__/
+*.pyc
